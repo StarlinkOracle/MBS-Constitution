@@ -1,0 +1,61 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://mbs-constitution.local/schemas/alerts.json",
+  "title": "Alert",
+  "description": "Schema for system alerts.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "alertId",
+    "severity",
+    "category",
+    "message",
+    "timestamp"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "alertId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "severity": {
+      "type": "string",
+      "enum": ["info", "warning", "critical", "fatal"]
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "constitution_load",
+        "gatekeeper_block",
+        "schema_violation",
+        "budget_limit",
+        "flow_cap",
+        "geo_limit",
+        "season_mismatch",
+        "drift_detected",
+        "self_modification_attempt",
+        "approval_required",
+        "system_halt"
+      ]
+    },
+    "message": {
+      "type": "string",
+      "minLength": 1
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "relatedAction": {
+      "type": "string"
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  }
+}

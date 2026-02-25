@@ -1,0 +1,94 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://mbs-constitution.local/schemas/plan.weekly.json",
+  "title": "WeeklyPlan",
+  "description": "Schema for a weekly marketing/operations plan.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "constitutionVersion",
+    "planId",
+    "weekStart",
+    "weekEnd",
+    "season",
+    "objectives",
+    "budgetAllocation",
+    "geoTargeting"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "constitutionVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "planId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "weekStart": {
+      "type": "string",
+      "format": "date"
+    },
+    "weekEnd": {
+      "type": "string",
+      "format": "date"
+    },
+    "season": {
+      "type": "string",
+      "enum": ["ac", "furnace", "shoulder"]
+    },
+    "objectives": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["objective", "priority"],
+        "additionalProperties": false,
+        "properties": {
+          "objective": { "type": "string" },
+          "priority": { "type": "integer", "minimum": 1, "maximum": 10 },
+          "targetMetric": { "type": "string" },
+          "targetValue": { "type": "number" }
+        }
+      },
+      "minItems": 1
+    },
+    "budgetAllocation": {
+      "type": "object",
+      "required": ["totalBudget", "currency"],
+      "additionalProperties": false,
+      "properties": {
+        "totalBudget": { "type": "number", "minimum": 0 },
+        "currency": { "type": "string", "const": "USD" },
+        "breakdown": {
+          "type": "object",
+          "additionalProperties": { "type": "number", "minimum": 0 }
+        }
+      }
+    },
+    "geoTargeting": {
+      "type": "object",
+      "required": ["activeZips"],
+      "additionalProperties": false,
+      "properties": {
+        "activeZips": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^\\d{5}$" }
+        },
+        "radiusMiles": { "type": "number", "minimum": 0, "maximum": 60 },
+        "newZipsThisWeek": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^\\d{5}$" },
+          "maxItems": 3
+        }
+      }
+    },
+    "deterministicHash": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

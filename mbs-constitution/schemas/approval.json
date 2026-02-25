@@ -1,0 +1,59 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://mbs-constitution.local/schemas/approval.json",
+  "title": "Approval",
+  "description": "Schema for an approval record.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "approvalId",
+    "targetId",
+    "targetType",
+    "decision",
+    "approver",
+    "timestamp"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "approvalId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "targetId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "ID of the artifact being approved (packId, bundleId, proposalId, etc.)"
+    },
+    "targetType": {
+      "type": "string",
+      "enum": ["pack", "bundle", "proposal", "budget_change", "geo_expansion", "experiment"]
+    },
+    "decision": {
+      "type": "string",
+      "enum": ["approved", "rejected"]
+    },
+    "approver": {
+      "type": "string",
+      "minLength": 1
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "conditions": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "deterministicHash": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

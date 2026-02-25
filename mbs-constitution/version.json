@@ -1,0 +1,15 @@
+{
+  "constitutionVersion": "1.0.0",
+  "schemaVersion": "1.0.0",
+  "policyVersion": "1.0.0",
+  "lastUpdated": "2026-02-24T00:00:00Z",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-02-24",
+      "description": "Initial Constitution ratification",
+      "type": "major",
+      "author": "founding"
+    }
+  ]
+}
