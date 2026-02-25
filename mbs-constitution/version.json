@@ -1,0 +1,29 @@
+{
+  "constitutionVersion": "1.2.0",
+  "schemaVersion": "1.2.0",
+  "policyVersion": "1.2.0",
+  "lastUpdated": "2026-02-25T12:00:00Z",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-02-24",
+      "description": "Initial Constitution ratification",
+      "type": "major",
+      "author": "founding"
+    },
+    {
+      "version": "1.1.0",
+      "date": "2026-02-25",
+      "description": "Governance hardening: season matrix, lead cap, budget guardrail, revenue mix band, core ZIP protection, geo expansion cap, constitution version embedding, fail-closed enforcement",
+      "type": "minor",
+      "author": "governance"
+    },
+    {
+      "version": "1.2.0",
+      "date": "2026-02-25",
+      "description": "North Star alignment: Fix season matrix (cooling=May-Sep, April=shoulder-only with cooling+upgrade bias), add month/weeklyLeadCap to snapshot schema, add override-aware approval artifacts, add computeConstitutionHash, override-aware budget invariant, shoulder-aware season classification",
+      "type": "minor",
+      "author": "governance"
+    }
+  ]
+}

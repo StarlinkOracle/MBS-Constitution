@@ -1,0 +1,123 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://mbs-constitution.local/schemas/metrics.snapshot.json",
+  "title": "MetricsSnapshot",
+  "description": "Schema for a weekly metrics snapshot. Must include all fields required for constitutional invariant checks.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "constitutionVersion",
+    "constitutionHash",
+    "snapshotId",
+    "timestamp",
+    "period",
+    "month",
+    "metrics",
+    "weekBudget",
+    "priorWeekBudget",
+    "installRevenueRatio",
+    "weeklyLeadProjection",
+    "weeklyLeadCap",
+    "currentZipWeights",
+    "newlyActivatedZips"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "constitutionVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "constitutionHash": {
+      "type": "string",
+      "minLength": 1
+    },
+    "snapshotId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "period": {
+      "type": "object",
+      "required": ["start", "end"],
+      "additionalProperties": false,
+      "properties": {
+        "start": { "type": "string", "format": "date-time" },
+        "end": { "type": "string", "format": "date-time" }
+      }
+    },
+    "month": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 12,
+      "description": "Calendar month (1–12) for season classification invariant."
+    },
+    "weekBudget": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Current week budget in dollars."
+    },
+    "priorWeekBudget": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Prior week budget in dollars. Required for budget delta invariant."
+    },
+    "installRevenueRatio": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Ratio of install revenue to total revenue (0.0–1.0). Must fall within revenue_controls band."
+    },
+    "weeklyLeadProjection": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Projected leads for the current week. Must not exceed weeklyLeadCap."
+    },
+    "weeklyLeadCap": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Active weekly lead cap. Default from capacity_controls.weeklyLeadCapDefault (20). Admin-adjustable only via approved artifact."
+    },
+    "currentZipWeights": {
+      "type": "object",
+      "description": "Map of ZIP code to weight. All values must be in [0.0, 2.0]. Core ZIPs must be >= 0.8 unless admin override.",
+      "additionalProperties": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 2.0
+      }
+    },
+    "newlyActivatedZips": {
+      "type": "array",
+      "description": "ZIPs activated this week. Length must not exceed geo_controls.maxNewZipsPerWeek.",
+      "items": {
+        "type": "string",
+        "pattern": "^\\d{5}$"
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "required": ["leadsTotal", "spend", "revenue"],
+      "additionalProperties": true,
+      "properties": {
+        "leadsTotal": { "type": "integer", "minimum": 0 },
+        "leadsConverted": { "type": "integer", "minimum": 0 },
+        "spend": { "type": "number", "minimum": 0 },
+        "revenue": { "type": "number", "minimum": 0 },
+        "costPerLead": { "type": "number", "minimum": 0 },
+        "conversionRate": { "type": "number", "minimum": 0, "maximum": 1 },
+        "avgJobValue": { "type": "number", "minimum": 0 }
+      }
+    },
+    "deterministicHash": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

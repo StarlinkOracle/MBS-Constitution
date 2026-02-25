@@ -1,0 +1,163 @@
+{
+  "version": "1.2.0",
+  "schemaVersion": "1.2.0",
+
+  "allowedActions": [
+    "plan.generate",
+    "plan.review",
+    "pack.draft",
+    "pack.validate",
+    "bundle.create",
+    "bundle.validate",
+    "metrics.snapshot",
+    "metrics.read",
+    "flow.read",
+    "flow.updateCaps",
+    "geo.readWeights",
+    "geo.adjustWeights",
+    "geo.addZip",
+    "budget.read",
+    "budget.adjustUp",
+    "budget.adjustDown",
+    "ads.readNegatives",
+    "ads.updateNegatives",
+    "experiments.read",
+    "experiments.propose",
+    "content.readTemplates",
+    "content.updateTemplates",
+    "proposal.create",
+    "proposal.validate",
+    "alerts.read",
+    "alerts.create"
+  ],
+
+  "forbiddenActions": [
+    "runtime.modifyCode",
+    "schema.mutate",
+    "gatekeeper.modify",
+    "policy.coreModify",
+    "scrape.website",
+    "scrape.competitor",
+    "publish.autoPublish",
+    "constitution.selfModify"
+  ],
+
+  "approvalRequiredActions": [
+    "publish.content",
+    "bundle.export",
+    "budget.adjustUp",
+    "budget.adjustDown",
+    "geo.addZip",
+    "geo.expandRadius",
+    "proposal.apply",
+    "experiments.activate",
+    "flow.overrideCaps",
+    "geo.coreZipWeightOverride"
+  ],
+
+  "season_matrix": {
+    "heatingMonths": [1, 2, 3, 10, 11, 12],
+    "coolingMonths": [5, 6, 7, 8, 9],
+    "shoulderMonths": [4, 10],
+    "shoulderBias": {
+      "4":  { "primary": "cooling", "upgradeBias": true },
+      "10": { "primary": "heating", "upgradeBias": true }
+    }
+  },
+
+  "seasonRules": {
+    "acMonths": [5, 6, 7, 8, 9],
+    "furnaceMonths": [1, 2, 3, 10, 11, 12],
+    "shoulderModeUpgradeBias": true,
+    "shoulderMonths": [4, 10]
+  },
+
+  "capacity_controls": {
+    "weeklyLeadCapDefault": 20,
+    "weeklyLeadCapAdminAdjustable": true,
+    "failClosedOnMissingCapacity": true
+  },
+
+  "financial_controls": {
+    "budgetBaselineDollars": 500,
+    "budgetDeltaLimitPercent": 10,
+    "budgetDeltaSymmetric": true
+  },
+
+  "revenue_controls": {
+    "installRevenueTargetPercent": 60,
+    "installRevenueMinPercent": 55,
+    "installRevenueMaxPercent": 70
+  },
+
+  "geo_controls": {
+    "maxNewZipsPerWeek": 2,
+    "maxRadiusMiles": 60,
+    "coreInstallZips": [
+      "80113", "80111", "80121", "80126", "80108", "80124", "80112",
+      "80130", "80129", "80134", "80138", "80104", "80109", "80132",
+      "80116", "80007", "80005", "80004", "80401", "80439", "80465",
+      "80127", "80128", "80123", "80403", "80433", "80454", "80016",
+      "80015", "80014", "80013", "80122", "80120", "80110", "80155",
+      "80023", "80020", "80602", "80640", "80601", "80603", "80621"
+    ],
+    "coreZipMinWeight": 0.8,
+    "coreZipWeightOverrideRequiresApproval": true
+  },
+
+  "flowControlRules": {
+    "enforceCaps": true,
+    "waitlistMode": true,
+    "failClosedOnMissingFlowState": true
+  },
+
+  "budgetChangeLimits": {
+    "maxWeeklyIncreasePercent": 10,
+    "maxWeeklyDecreasePercent": 10
+  },
+
+  "geoExpansionLimits": {
+    "maxRadiusMiles": 60,
+    "maxNewZipsPerWeek": 2
+  },
+
+  "privacy": {
+    "noPIIInAnalytics": true,
+    "hashIP": true,
+    "hashUserAgent": true
+  },
+
+  "publishing": {
+    "autoPublish": false
+  },
+
+  "selfImprovement": {
+    "allowedDomains": [
+      "config.learned",
+      "geo.zipWeights",
+      "ads.negatives",
+      "experiments",
+      "content.templates"
+    ],
+    "forbiddenDomains": [
+      "runtime.code",
+      "schemas",
+      "gatekeeper",
+      "policy.core"
+    ],
+    "proposalRequired": true,
+    "approvalRequired": true,
+    "applyRequiresSeparateCommand": true
+  },
+
+  "failureBehavior": {
+    "constitutionLoadFailure": "HALT",
+    "gatekeeperException": "BLOCK",
+    "unknownAction": "BLOCK",
+    "missingFlowState": "BLOCK",
+    "schemaValidationFailure": "BLOCK",
+    "constitutionVersionMismatch": "BLOCK",
+    "invariantFailure": "BLOCK",
+    "missingPolicy": "HALT"
+  }
+}

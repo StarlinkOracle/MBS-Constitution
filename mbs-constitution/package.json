@@ -1,0 +1,28 @@
+{
+  "name": "mbs-constitution",
+  "version": "1.0.0",
+  "description": "Sovereign Constitution-as-Code system governing MBS Master Orchestrator, Marketing Operator, and OpenClaw runtime.",
+  "main": "dist/runtime/constitutionLoader.js",
+  "types": "dist/runtime/constitutionLoader.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "test": "npm run build && npm run test:gatekeeper && npm run test:invariants && npm run test:schemas && npm run test:hardening",
+    "test:gatekeeper": "node dist/tests/gatekeeper.test.js",
+    "test:invariants": "node dist/tests/invariants.test.js",
+    "test:schemas": "node dist/tests/schema.test.js",
+    "test:hardening": "node dist/tests/hardening.test.js",
+    "validate": "node dist/tests/schema.test.js",
+    "lint": "tsc --noEmit"
+  },
+  "keywords": ["mbs", "constitution", "governance", "gatekeeper", "hvac"],
+  "license": "UNLICENSED",
+  "private": true,
+  "dependencies": {
+    "ajv": "^8.12.0",
+    "ajv-formats": "^2.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "typescript": "^5.3.0"
+  }
+}

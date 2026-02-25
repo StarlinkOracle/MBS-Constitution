@@ -1,0 +1,59 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://mbs-constitution.local/schemas/bundle.manifest.json",
+  "title": "BundleManifest",
+  "description": "Schema for an export bundle manifest.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "constitutionVersion",
+    "bundleId",
+    "createdAt",
+    "packs",
+    "deterministicHash"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "constitutionVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "bundleId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "packs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["packId", "deterministicHash"],
+        "additionalProperties": false,
+        "properties": {
+          "packId": { "type": "string" },
+          "deterministicHash": { "type": "string" }
+        }
+      },
+      "minItems": 1
+    },
+    "approvalState": {
+      "type": "string",
+      "enum": ["draft", "pending_approval", "approved", "rejected"]
+    },
+    "exportTarget": {
+      "type": "string",
+      "enum": ["google_ads", "facebook", "manual", "other"]
+    },
+    "deterministicHash": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

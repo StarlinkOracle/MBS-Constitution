@@ -1,0 +1,103 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://mbs-constitution.local/schemas/approval.json",
+  "title": "Approval",
+  "description": "Schema for an approval record. Supports both standard approvals and governance override approvals.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "approvalId",
+    "targetId",
+    "targetType",
+    "decision",
+    "approver",
+    "timestamp"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "approvalId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "targetId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "ID of the artifact being approved (packId, bundleId, proposalId, ZIP code, etc.)"
+    },
+    "targetType": {
+      "type": "string",
+      "enum": [
+        "pack",
+        "bundle",
+        "proposal",
+        "budget_change",
+        "geo_expansion",
+        "experiment",
+        "lead_cap_override",
+        "core_zip_weight_override",
+        "geo_expansion_override",
+        "budget_override"
+      ]
+    },
+    "decision": {
+      "type": "string",
+      "enum": ["approved", "rejected"]
+    },
+    "approver": {
+      "type": "string",
+      "minLength": 1
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "conditions": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "overrideDetails": {
+      "type": "object",
+      "description": "Required for override approvals. Contains the specifics of what is being overridden.",
+      "additionalProperties": false,
+      "properties": {
+        "zip": {
+          "type": "string",
+          "pattern": "^\\d{5}$",
+          "description": "For core_zip_weight_override: the ZIP code being overridden."
+        },
+        "overrideWeight": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 2.0,
+          "description": "For core_zip_weight_override: the approved weight."
+        },
+        "newLeadCap": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "For lead_cap_override: the new weekly lead cap."
+        },
+        "proposedBudget": {
+          "type": "number",
+          "minimum": 0,
+          "description": "For budget_override: the approved budget despite exceeding ±10%."
+        },
+        "proposedNewZips": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "For geo_expansion_override: the approved number of new ZIPs despite exceeding cap."
+        }
+      }
+    },
+    "deterministicHash": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

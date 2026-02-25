@@ -1,0 +1,70 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://mbs-constitution.local/schemas/geo_weights.json",
+  "title": "GeoWeights",
+  "description": "Schema for ZIP code geo weights. All weight values must be in [0.0, 2.0]. Core install ZIPs must maintain >= 0.8 weight unless explicit admin approval exists.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "constitutionVersion",
+    "constitutionHash",
+    "timestamp",
+    "weights"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "constitutionVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "constitutionHash": {
+      "type": "string",
+      "minLength": 1
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "weights": {
+      "type": "object",
+      "description": "Map of ZIP code (string) to weight (number). All weights must be in [0.0, 2.0].",
+      "additionalProperties": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 2.0
+      }
+    },
+    "adminOverrides": {
+      "type": "array",
+      "description": "List of core ZIPs with admin-approved weight overrides below the 0.8 floor.",
+      "items": {
+        "type": "object",
+        "required": ["zip", "approvalId", "overrideWeight"],
+        "additionalProperties": false,
+        "properties": {
+          "zip": {
+            "type": "string",
+            "pattern": "^\\d{5}$"
+          },
+          "approvalId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "overrideWeight": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 2.0
+          }
+        }
+      }
+    },
+    "deterministicHash": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

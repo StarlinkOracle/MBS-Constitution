@@ -1,0 +1,28 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://mbs-constitution.local/schemas/manifest_envelope.json",
+  "title": "ManifestEnvelope",
+  "description": "Base schema for all downstream manifests. Enforces presence of constitutionVersion and constitutionHash. Every manifest in the system must satisfy this envelope.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "constitutionVersion",
+    "constitutionHash"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "constitutionVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "Must match the running constitution version. Drift = hard block."
+    },
+    "constitutionHash": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Deterministic hash of the constitution content at the time of generation."
+    }
+  }
+}
